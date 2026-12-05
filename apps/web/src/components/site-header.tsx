@@ -3,6 +3,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const nav = [
   { href: "/components", label: "Components" },
+  { href: "/blocks", label: "Blocks" },
   { href: "/docs/installation", label: "Docs" },
   { href: "/docs/cli", label: "CLI" },
 ];

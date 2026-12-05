@@ -10,6 +10,7 @@
     "paths": {
       "@/lib/*": ["../../registry/default/lib/*"],
       "@/components/ui/*": ["../../registry/default/ui/*"],
+      "@/components/blocks/*": ["../../registry/default/blocks/*"],
       "@/*": ["./src/*"]
     }
   },

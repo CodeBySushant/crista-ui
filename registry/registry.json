@@ -8,8 +8,17 @@
       "type": "registry:style",
       "title": "Crista base",
       "description": "The cn() helper, Crista design tokens and motion keyframes. Installed by `cristaui init`.",
-      "dependencies": ["clsx", "tailwind-merge", "class-variance-authority"],
-      "files": [{ "path": "lib/utils.ts", "type": "registry:lib" }],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
       "cssVars": {
         "theme": {
           "radius": "0.5rem",
@@ -18,7 +27,11 @@
           "animate-fade-out": "crista-fade-out 120ms ease-in forwards",
           "animate-scale-in": "crista-scale-in 200ms cubic-bezier(0.16, 1, 0.3, 1)",
           "animate-scale-out": "crista-scale-out 130ms ease-in forwards",
-          "animate-shimmer": "crista-shimmer 1.6s ease-in-out infinite"
+          "animate-shimmer": "crista-shimmer 1.6s ease-in-out infinite",
+          "animate-accordion-down": "crista-accordion-down 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+          "animate-accordion-up": "crista-accordion-up 180ms ease-out",
+          "animate-slide-in": "crista-slide-in 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+          "animate-slide-out": "crista-slide-out 200ms ease-in forwards"
         },
         "light": {
           "background": "oklch(0.995 0 0)",
@@ -68,134 +81,639 @@
         }
       },
       "css": {
-        "@keyframes crista-fade-in": { "from": { "opacity": "0" } },
-        "@keyframes crista-fade-out": { "to": { "opacity": "0" } },
-        "@keyframes crista-scale-in": { "from": { "opacity": "0", "transform": "scale(0.96) translateY(4px)" } },
-        "@keyframes crista-scale-out": { "to": { "opacity": "0", "transform": "scale(0.97)" } },
+        "@keyframes crista-fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes crista-fade-out": {
+          "to": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes crista-scale-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.96) translateY(4px)"
+          }
+        },
+        "@keyframes crista-scale-out": {
+          "to": {
+            "opacity": "0",
+            "transform": "scale(0.97)"
+          }
+        },
         "@keyframes crista-shimmer": {
-          "from": { "transform": "translateX(-100%)" },
-          "to": { "transform": "translateX(100%)" }
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@keyframes crista-accordion-down": {
+          "from": {
+            "height": "0"
+          },
+          "to": {
+            "height": "var(--radix-accordion-content-height)"
+          }
+        },
+        "@keyframes crista-accordion-up": {
+          "from": {
+            "height": "var(--radix-accordion-content-height)"
+          },
+          "to": {
+            "height": "0"
+          }
+        },
+        "@keyframes crista-slide-in": {
+          "from": {
+            "transform": "translate3d(var(--crista-slide-x, 0), var(--crista-slide-y, 0), 0)"
+          }
+        },
+        "@keyframes crista-slide-out": {
+          "to": {
+            "transform": "translate3d(var(--crista-slide-x, 0), var(--crista-slide-y, 0), 0)"
+          }
         }
       },
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Polished button with variants, sizes, loading state, icons and asChild composition.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/button.tsx", "type": "registry:ui" }],
-      "categories": ["forms", "actions"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms",
+        "actions"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
       "description": "Text input plus InputGroup for icons, prefixes and suffixes, with invalid states.",
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/input.tsx", "type": "registry:ui" }],
-      "categories": ["forms"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
       "description": "Surface with default, elevated, interactive and ghost variants.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/card.tsx", "type": "registry:ui" }],
-      "categories": ["layout"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Status label with soft semantic tones and an optional status dot.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/badge.tsx", "type": "registry:ui" }],
-      "categories": ["data-display"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "description": "Status label with soft semantic tones, an optional status dot and asChild support.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
       "description": "Inline message with info, success, warning and destructive tones, optionally dismissible.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/alert.tsx", "type": "registry:ui" }],
-      "categories": ["feedback"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Accessible modal with focus trapping, animated enter and exit, and a blurred overlay.",
-      "dependencies": ["@radix-ui/react-dialog"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/dialog.tsx", "type": "registry:ui" }],
-      "categories": ["overlay"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlay"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Segmented tabs with keyboard navigation and an underline variant.",
-      "dependencies": ["@radix-ui/react-tabs", "class-variance-authority"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/tabs.tsx", "type": "registry:ui" }],
-      "categories": ["navigation"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "@radix-ui/react-tabs",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Compact animated tooltip with optional keyboard shortcut slot.",
-      "dependencies": ["@radix-ui/react-tooltip"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/tooltip.tsx", "type": "registry:ui" }],
-      "categories": ["overlay"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlay"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
       "description": "Toggle switch with smooth thumb motion and two sizes.",
-      "dependencies": ["@radix-ui/react-switch"],
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/switch.tsx", "type": "registry:ui" }],
-      "categories": ["forms"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Loading placeholder with a subtle shimmer that respects reduced motion.",
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/skeleton.tsx", "type": "registry:ui" }],
-      "categories": ["feedback"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
     },
     {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Keyboard key and shortcut display.",
-      "registryDependencies": ["base"],
-      "files": [{ "path": "ui/kbd.tsx", "type": "registry:ui" }],
-      "categories": ["data-display"],
-      "meta": { "version": "0.2.0", "access": "free", "license": "MIT" }
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible select with check indicator, groups and animated popover.",
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu with shortcuts, checkbox and radio items, submenus and destructive actions.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlay",
+        "navigation"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating panel anchored to a trigger, for rich content and forms.",
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlay"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Side panel that slides in from any edge, built on Dialog.",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlay"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible sections with smooth height animation.",
+      "dependencies": [
+        "@radix-ui/react-accordion"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "User image with fallback initials and stacked groups.",
+      "dependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "registryDependencies": [
+        "base"
+      ],
+      "files": [
+        {
+          "path": "ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "hero-01",
+      "type": "registry:block",
+      "title": "Hero 01",
+      "description": "Product hero with announcement badge, gradient headline, CTAs and an app-window mockup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "base",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "blocks/hero-01.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": [
+        "marketing",
+        "hero"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "pricing-01",
+      "type": "registry:block",
+      "title": "Pricing 01",
+      "description": "Three-tier pricing with monthly/annual toggle and a featured plan. Plans are passed as data.",
+      "dependencies": [],
+      "registryDependencies": [
+        "base",
+        "badge",
+        "button",
+        "card",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "blocks/pricing-01.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": [
+        "marketing",
+        "pricing"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login 01",
+      "description": "Sign-in page with email and password, show/hide, OAuth slots, error and loading states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "base",
+        "alert",
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "blocks/login-01.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "Application shell with sidebar, mobile sheet nav, account menu, KPI sparklines and a filterable deployments table.",
+      "dependencies": [],
+      "registryDependencies": [
+        "base",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dropdown-menu",
+        "input",
+        "sheet",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "blocks/dashboard-01/index.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "blocks/dashboard-01/sidebar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "blocks/dashboard-01/stats.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "blocks/dashboard-01/activity-table.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "blocks/dashboard-01/data.ts",
+          "type": "registry:block"
+        }
+      ],
+      "categories": [
+        "application",
+        "dashboard"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "access": "free",
+        "license": "MIT"
+      }
     }
   ]
 }

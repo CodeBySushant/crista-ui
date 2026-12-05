@@ -6,7 +6,8 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "paths": {
       "@/lib/*": ["./default/lib/*"],
-      "@/components/ui/*": ["./default/ui/*"]
+      "@/components/ui/*": ["./default/ui/*"],
+      "@/components/blocks/*": ["./default/blocks/*"]
     }
   },
   "include": ["default"]

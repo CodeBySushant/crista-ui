@@ -29,12 +29,20 @@ export interface BadgeProps extends React.ComponentProps<"span">, VariantProps<t
 }
 
 function Badge({ className, variant, dot = false, asChild = false, children, ...props }: BadgeProps) {
-  const Comp = asChild ? Slot : "span";
+  const classes = cn(badgeVariants({ variant }), className);
+  // Slot needs exactly one child element, so asChild renders the child as-is
+  if (asChild) {
+    return (
+      <Slot data-slot="badge" className={classes} {...props}>
+        {children}
+      </Slot>
+    );
+  }
   return (
-    <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props}>
-      {dot && !asChild && <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />}
+    <span data-slot="badge" className={classes} {...props}>
+      {dot && <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />}
       {children}
-    </Comp>
+    </span>
   );
 }
 

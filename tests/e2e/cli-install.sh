@@ -94,8 +94,10 @@ echo "/* existing user rule */ .keep-me { color: rebeccapurple; }" >> src/index.
 crista doctor || true
 crista init --yes
 crista add button card dialog tabs tooltip switch --yes
+crista add dashboard-01 pricing-01 login-01 hero-01 --yes
+test -f src/components/blocks/dashboard-01/index.tsx && echo "blocks: multi-file block installed"
 echo "$USAGE" > src/Demo.tsx
-printf 'import Demo from "./Demo";\nexport default function App() { return <Demo />; }\n' > src/App.tsx
+printf 'import Demo from "./Demo";\nimport { Dashboard01 } from "@/components/blocks/dashboard-01";\nimport { Pricing01 } from "@/components/blocks/pricing-01";\nimport { Login01 } from "@/components/blocks/login-01";\nimport { Hero01 } from "@/components/blocks/hero-01";\nexport default function App() { return <><Demo /><Hero01 /><Pricing01 /><Login01 /><Dashboard01 /></>; }\n' > src/App.tsx
 
 # conflict handling: a modified file must not be overwritten without consent
 echo "// my local edit" >> src/components/ui/button.tsx
@@ -132,10 +134,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 EOF2
 crista init --yes
-crista add button card dialog tabs tooltip switch --yes
+crista add button card dialog tabs tooltip switch dashboard-01 --yes
 echo "$USAGE" > components/demo.tsx
-printf 'import Demo from "@/components/demo";\nexport default function Page() { return <Demo />; }\n' > app/page.tsx
+printf 'import Demo from "@/components/demo";\nimport { Dashboard01 } from "@/components/blocks/dashboard-01";\nexport default function Page() { return <><Demo /><Dashboard01 /></>; }\n' > app/page.tsx
 npm run build
 grep -q 'data-slot="button"' .next/server/app/index.html && echo "next: prerendered page contains the installed Button"
+grep -q "Recent deployments" .next/server/app/index.html && echo "next: dashboard-01 block prerendered"
 
 echo "E2E OK"

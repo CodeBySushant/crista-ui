@@ -5,6 +5,7 @@ Production-ready React components, blocks and templates, installed as source wit
 ```bash
 npx cristaui@latest init
 npx cristaui@latest add button card
+npx cristaui@latest add dashboard-01
 ```
 
 Crista UI follows the shadcn/ui distribution model: components are copied into your project, and you own the code. The registry format is shadcn-compatible.
@@ -47,7 +48,9 @@ tests/e2e/cli-install.sh /tmp/crista-e2e    # full CLI install test (needs npm n
 
 1. Add the source under `registry/default/ui/`. Import helpers via `@/lib/utils` and other components via `@/components/ui/*`; the CLI rewrites these to the user's aliases.
 2. Add an entry to `registry/registry.json` with `meta: { version, access, license }`.
-3. Add a preview in `apps/web/src/demos`.
+3. Add a preview in `apps/web/src/demos` (components) or `apps/web/src/demos/blocks.tsx` (blocks).
+
+Blocks live in `registry/default/blocks/` with type `registry:block`. Their files keep their folder structure and install to `<components>/blocks/`.
 4. Run `pnpm registry:build`.
 
 Published versions are immutable. `registry/versions.lock.json` records a digest for each `name@version`, and the build fails if a published version changes. To change a component, bump its `meta.version`. In the database, triggers block updates to `resource_versions`, `resource_files` and `dependencies`.

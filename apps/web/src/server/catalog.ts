@@ -6,9 +6,9 @@ import { registryItemSchema, registrySchema, type RegistryItem } from "@crista/r
 const R_DIR = path.join(process.cwd(), "public/r");
 
 /** Catalog index. Never contains source code. */
-export async function getCatalog() {
+export async function getCatalog(kind: "ui" | "block" = "ui") {
   const index = registrySchema.parse(JSON.parse(await readFile(path.join(R_DIR, "registry.json"), "utf8")));
-  return index.items.filter((i) => i.type !== "registry:style");
+  return index.items.filter((i) => (kind === "block" ? i.type === "registry:block" : i.type === "registry:ui"));
 }
 
 /** Full free item including source; returns null for unknown or pro items. */

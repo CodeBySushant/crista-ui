@@ -21,6 +21,35 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Icon } from "./icons";
 
 export function LoadingButtonDemo() {
@@ -333,5 +362,175 @@ function LoadingSaveButton() {
     >
       Save changes
     </Button>
+  );
+}
+
+/* ---------- v0.3 components ---------- */
+
+export function SelectDemo() {
+  return (
+    <div className="grid w-full max-w-xs gap-1.5">
+      <label htmlFor="region" className="text-sm font-medium">
+        Region
+      </label>
+      <Select defaultValue="fra1">
+        <SelectTrigger id="region" className="w-full">
+          <SelectValue placeholder="Select a region" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Europe</SelectLabel>
+            <SelectItem value="fra1">Frankfurt</SelectItem>
+            <SelectItem value="lhr1">London</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>Asia</SelectLabel>
+            <SelectItem value="bom1">Mumbai</SelectItem>
+            <SelectItem value="sin1">Singapore</SelectItem>
+            <SelectItem value="hnd1" disabled>
+              Tokyo (soon)
+            </SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+export function DropdownMenuDemo() {
+  const [panel, setPanel] = useState(true);
+  const [density, setDensity] = useState("comfortable");
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Options</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="center">
+        <DropdownMenuLabel>My account</DropdownMenuLabel>
+        <DropdownMenuItem>
+          Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          Settings <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>By email</DropdownMenuItem>
+            <DropdownMenuItem>Copy invite link</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem checked={panel} onCheckedChange={setPanel}>
+          Show side panel
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuRadioGroup value={density} onValueChange={setDensity}>
+          <DropdownMenuRadioItem value="comfortable">Comfortable</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="compact">Compact</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export function PopoverDemo() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Set dimensions</Button>
+      </PopoverTrigger>
+      <PopoverContent className="grid gap-4">
+        <div className="grid gap-1">
+          <p className="text-sm font-medium">Dimensions</p>
+          <p className="text-xs text-muted-foreground">Set the size of the preview frame.</p>
+        </div>
+        {[
+          ["Width", "1280px"],
+          ["Height", "800px"],
+        ].map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[4rem_1fr] items-center gap-3">
+            <label htmlFor={`dim-${label}`} className="text-sm text-muted-foreground">
+              {label}
+            </label>
+            <Input id={`dim-${label}`} defaultValue={value} className="h-8" />
+          </div>
+        ))}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+export function SheetDemo() {
+  return (
+    <div className="flex gap-2">
+      {(["right", "left", "bottom"] as const).map((side) => (
+        <Sheet key={side}>
+          <SheetTrigger asChild>
+            <Button variant="outline" className="capitalize">
+              {side}
+            </Button>
+          </SheetTrigger>
+          <SheetContent side={side}>
+            <SheetHeader>
+              <SheetTitle>Edit profile</SheetTitle>
+              <SheetDescription>Changes are saved to your workspace.</SheetDescription>
+            </SheetHeader>
+            <div className="grid gap-1.5 px-6">
+              <label htmlFor={`name-${side}`} className="text-sm font-medium">
+                Name
+              </label>
+              <Input id={`name-${side}`} defaultValue="Jordan Diaz" />
+            </div>
+            <SheetFooter>
+              <SheetClose asChild>
+                <Button>Save changes</Button>
+              </SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      ))}
+    </div>
+  );
+}
+
+export function AccordionDemo() {
+  return (
+    <Accordion type="single" collapsible defaultValue="own" className="w-full max-w-md">
+      <AccordionItem value="own">
+        <AccordionTrigger>Do I own the code?</AccordionTrigger>
+        <AccordionContent>Yes. Components are copied into your project as source you can edit freely.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="frameworks">
+        <AccordionTrigger>Which frameworks are supported?</AccordionTrigger>
+        <AccordionContent>Next.js (App and Pages Router) and Vite with React 19, TypeScript and Tailwind CSS v4.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="updates">
+        <AccordionTrigger>How do updates work?</AccordionTrigger>
+        <AccordionContent>Run add again. The CLI shows a diff and never overwrites your edits without asking.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+export function AvatarDemo() {
+  return (
+    <div className="flex items-center gap-6">
+      <Avatar className="size-10">
+        <AvatarFallback>JD</AvatarFallback>
+      </Avatar>
+      <AvatarGroup>
+        {["MC", "AR", "LO", "SP"].map((i) => (
+          <Avatar key={i}>
+            <AvatarFallback>{i}</AvatarFallback>
+          </Avatar>
+        ))}
+        <Avatar>
+          <AvatarFallback className="bg-primary text-primary-foreground">+3</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
+    </div>
   );
 }

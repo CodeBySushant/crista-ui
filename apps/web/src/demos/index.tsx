@@ -4,6 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Icon } from "./icons";
 import {
+  AccordionDemo,
+  AvatarDemo,
+  DropdownMenuDemo,
+  PopoverDemo,
+  SelectDemo,
+  SheetDemo,
   AlertDemo,
   DialogDemo,
   InputDemo,
@@ -96,4 +102,10 @@ export const demos: Record<string, () => ReactNode> = {
   switch: () => <SwitchDemo />,
   skeleton: () => <SkeletonDemo />,
   kbd: () => <KbdDemo />,
+  select: () => <SelectDemo />,
+  "dropdown-menu": () => <DropdownMenuDemo />,
+  popover: () => <PopoverDemo />,
+  sheet: () => <SheetDemo />,
+  accordion: () => <AccordionDemo />,
+  avatar: () => <AvatarDemo />,
 };
