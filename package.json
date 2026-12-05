@@ -1,0 +1,29 @@
+{
+  "name": "crista-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "typecheck": "turbo run typecheck && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "turbo run test",
+    "registry:build": "tsx scripts/build-registry.ts",
+    "registry:validate": "tsx scripts/validate-registry.ts",
+    "db:generate": "pnpm --filter @crista/database db:generate",
+    "db:migrate": "pnpm --filter @crista/database db:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "^10",
+    "eslint-plugin-react-hooks": "^7",
+    "tsx": "^4.20.0",
+    "turbo": "^2.11.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@crista/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "registry": "tsx ../../scripts/build-registry.ts",
+    "predev": "pnpm registry",
+    "dev": "next dev",
+    "prebuild": "pnpm registry",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "pnpm registry && tsc --noEmit"
+  },
+  "dependencies": {
+    "@crista/registry": "workspace:*",
+    "@crista/registry-schema": "workspace:*",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@crista/config": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3"
+  }
+}

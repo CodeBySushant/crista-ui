@@ -1,0 +1,18 @@
+@import "tailwindcss";
+/* registry components live outside the app; scan them for utilities */
+@source "../../../../registry/default";
+@import "../styles/tokens.generated.css";
+
+@theme inline {
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+}

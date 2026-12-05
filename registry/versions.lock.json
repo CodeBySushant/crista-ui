@@ -1,0 +1,8 @@
+{
+  "base@0.1.0": "sha256-im+EorE53yGhGhmaXdrYxiKV4mni/sZ+8kqIl8KzRUA=",
+  "button@0.1.0": "sha256-qjfP3OT5pTx37bAyR8I/82YQUTPc/9x5qrYLlvrnJ7I=",
+  "input@0.1.0": "sha256-QDy6ebKlEsvLDruDzSw+iFXhtCUBSbuLr2r0cJj9Wwg=",
+  "card@0.1.0": "sha256-r5Op60PmRI5uxkKBP9w59h8of4ljqqiTt5euFB/DkRQ=",
+  "badge@0.1.0": "sha256-5g+J+cM+AeyTcrIHEAUKI2DvXWkHSghfAlLoauKSIVs=",
+  "alert@0.1.0": "sha256-3tOTF4ao9R6E9CCGPhVa0dukSkIaB05p58peLvb9bEk="
+}

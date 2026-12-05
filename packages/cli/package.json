@@ -1,0 +1,42 @@
+{
+  "name": "crista-ui",
+  "version": "0.1.0",
+  "description": "Add Crista UI components, blocks and templates to your React project.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://ui.cristaenterprises.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeBySushant/crista-ui.git",
+    "directory": "packages/cli"
+  },
+  "keywords": ["react", "components", "tailwind", "cli", "shadcn", "registry", "crista"],
+  "bin": {
+    "crista-ui": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "commander": "^14.0.3",
+    "diff": "^9.0.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@crista/config": "workspace:*",
+    "@crista/registry-schema": "workspace:*",
+    "@types/node": "^22.10.0",
+    "tsup": "^9.0.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

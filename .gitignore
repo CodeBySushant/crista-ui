@@ -1,0 +1,16 @@
+node_modules
+dist
+.next
+.turbo
+out
+coverage
+*.tgz
+.env
+.env.*
+!.env.example
+# generated registry artifacts are rebuilt in CI
+apps/web/public/r
+registry/.private-dist
+apps/web/src/styles/tokens.generated.css
+next-env.d.ts
+*.tsbuildinfo
