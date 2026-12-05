@@ -71,6 +71,9 @@ describe("file targets and safety", () => {
     expect(resolveTarget({ path: "ui/button.tsx", type: "registry:ui" }, config)).toBe("src/components/ui/button.tsx");
     expect(resolveTarget({ path: "lib/utils.ts", type: "registry:lib" }, config)).toBe("src/lib/utils.ts");
     expect(resolveTarget({ path: "x.ts", type: "registry:file", target: "~/app/x.ts" }, config)).toBe("app/x.ts");
+    expect(resolveTarget({ path: "blocks/dashboard-01/sidebar.tsx", type: "registry:block" }, config)).toBe(
+      "src/components/blocks/dashboard-01/sidebar.tsx",
+    );
   });
 
   it("rewrites imports to project aliases", () => {

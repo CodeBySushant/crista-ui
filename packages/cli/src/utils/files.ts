@@ -19,13 +19,17 @@ export function resolveTarget(file: RegistryItemFile, config: Config): string {
   if (file.target) {
     return file.target.startsWith("~/") ? file.target.slice(2) : file.target;
   }
+  // blocks keep their folder structure, e.g. blocks/dashboard-01/sidebar.tsx
+  // -> <components>/blocks/dashboard-01/sidebar.tsx
+  if (file.type === "registry:block") {
+    return path.posix.join(aliasToDir(config.aliases.components, config), file.path);
+  }
   const base = path.posix.basename(file.path);
   const dirFor: Record<string, string> = {
     "registry:ui": config.aliases.ui,
     "registry:lib": config.aliases.lib,
     "registry:hook": config.aliases.hooks,
     "registry:component": config.aliases.components,
-    "registry:block": config.aliases.components,
   };
   const alias = dirFor[file.type];
   if (!alias) throw new CliError(`Files of type ${file.type} need an explicit target.`);

@@ -31,16 +31,15 @@ export async function buildRegistry(): Promise<BuiltRegistry> {
     if (names.has(item.name)) throw new Error(`Duplicate registry item "${item.name}"`);
     names.add(item.name);
 
-    const integrity: Record<string, string> = {};
     const files = await Promise.all(
       (item.files ?? []).map(async (f) => {
         const abs = path.resolve(SOURCE_DIR, f.path);
         if (!abs.startsWith(SOURCE_DIR + path.sep)) throw new Error(`${item.name}: file escapes registry dir`);
-        const content = await readFile(abs, "utf8");
-        integrity[f.path] = computeIntegrity(content);
-        return { ...f, content };
+        return { ...f, content: await readFile(abs, "utf8") };
       }),
     );
+    // built in manifest order (not read-completion order) so the item digest is deterministic
+    const integrity = Object.fromEntries(files.map((f) => [f.path, computeIntegrity(f.content)]));
     items.push({ $schema: REGISTRY_ITEM_SCHEMA_URL, ...item, files, meta: { ...item.meta, integrity } });
   }
 
