@@ -4,8 +4,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeIntegrity, type RegistryItem } from "@crista/registry-schema";
 import { defaultConfig } from "./utils/config";
-import { applyTokens, CSS_MARKER } from "./utils/css";
-import { installArgs, missingDependencies, packageName } from "./utils/deps";
+import { buildTokenCss, CSS_END, CSS_START, upsertTokens } from "./utils/css";
+import { installArgs, missingDependencies, packageName, windowsCommandLine } from "./utils/deps";
 import { resolveTarget, safeJoin, transformImports, writeFileSafely } from "./utils/files";
 import { parseJsonc } from "./utils/jsonc";
 import { detectProject } from "./utils/project";
@@ -132,12 +132,45 @@ describe("dependencies and css", () => {
     expect(installArgs("pnpm", ["a"], false)).toEqual(["add", "a"]);
   });
 
-  it("appends tokens once and preserves existing CSS", () => {
-    const vars = { light: { primary: "red" }, dark: { primary: "blue" }, theme: { radius: "0.5rem" } };
-    const once = applyTokens('@import "tailwindcss";\n.mine { color: red }', vars)!;
-    expect(once.startsWith('@import "tailwindcss";\n.mine { color: red }')).toBe(true);
-    expect(once).toContain(CSS_MARKER);
-    expect(once).toContain("--color-primary: var(--primary);");
-    expect(applyTokens(once, vars)).toBeNull();
+  it("quotes Windows command lines and rejects shell metacharacters", () => {
+    expect(windowsCommandLine("npm", ["install", "@radix-ui/react-slot@^1.2.0"])).toBe('"npm" "install" "@radix-ui/react-slot@^1.2.0"');
+    expect(() => windowsCommandLine("npm", ["install", "a&calc"])).toThrow(/unsafe/);
+    expect(() => windowsCommandLine("npm", ["install", "%PATH%"])).toThrow(/unsafe/);
+  });
+
+  it("adds tokens once, then updates only its own block", () => {
+    const v1 = buildTokenCss({ light: { primary: "red" }, dark: { primary: "blue" }, theme: { radius: "0.5rem" } }, {
+      "@keyframes spin": { to: { transform: "rotate(1turn)" } },
+    });
+    const user = '@import "tailwindcss";\n.mine { color: red }';
+    const created = upsertTokens(user, v1);
+    expect(created.status).toBe("created");
+    const css = (created as { next: string }).next + "\n.after { color: blue }\n";
+    expect(css).toContain(CSS_START);
+    expect(css).toContain("--color-primary: var(--primary);");
+    expect(css).toContain("@keyframes spin {\n  to {\n    transform: rotate(1turn);\n  }\n}");
+    expect(upsertTokens(css, v1).status).toBe("unchanged");
+
+    const v2 = v1.replace("red", "green");
+    const changed = upsertTokens(css, v2);
+    expect(changed.status).toBe("changed");
+    const next = (changed as { next: string }).next;
+    expect(next.startsWith(user)).toBe(true);
+    expect(next).toContain(".after { color: blue }");
+    expect(next).toContain("--primary: green;");
+    expect(next.split(CSS_START).length).toBe(2);
+    expect(next.indexOf(CSS_END)).toBeGreaterThan(next.indexOf(CSS_START));
+  });
+
+  it("replaces a v0.1 token block that had no end marker", () => {
+    const legacy = '@import "tailwindcss";\n\n/* cristaui:tokens */\n:root {\n  --primary: red;\n}\n\n@layer base {\n  * {\n    @apply border-border outline-ring/50;\n  }\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n.mine { color: red }\n';
+    const block = buildTokenCss({ light: { primary: "green" } });
+    const res = upsertTokens(legacy, block);
+    expect(res.status).toBe("changed");
+    const next = (res as { next: string }).next;
+    expect(next).not.toContain("/* cristaui:tokens */");
+    expect(next).not.toContain("--primary: red");
+    expect(next).toContain(".mine { color: red }");
+    expect(next.startsWith('@import "tailwindcss";')).toBe(true);
   });
 });

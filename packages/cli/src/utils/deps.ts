@@ -24,15 +24,27 @@ export function installArgs(pm: PackageManager, specs: string[], dev: boolean): 
   return [verb, ...[devFlag].flat(), ...specs];
 }
 
+export function windowsCommandLine(pm: PackageManager, args: string[]): string {
+  for (const a of args) {
+    if (/["%&|<>\r\n]/.test(a)) throw new CliError(`Refusing unsafe install argument: ${a}`);
+  }
+  return [pm, ...args].map((a) => `"${a}"`).join(" ");
+}
+
 export function installPackages(pm: PackageManager, specs: string[], cwd: string, dev = false): Promise<void> {
   if (!specs.length) return Promise.resolve();
   return new Promise((resolve, reject) => {
-    // args are passed as an array, never through a shell
-    const child = spawn(pm, installArgs(pm, specs, dev), {
-      cwd,
-      stdio: ["ignore", "pipe", "pipe"],
-      shell: process.platform === "win32",
-    });
+    const args = installArgs(pm, specs, dev);
+    const child =
+      process.platform === "win32"
+        ? // npm/pnpm are .cmd shims on Windows and need cmd.exe. Every argument is
+          // quoted; specs are schema-validated to exclude quotes, %, &, |, < and >.
+          spawn(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", `"${windowsCommandLine(pm, args)}"`], {
+            cwd,
+            stdio: ["ignore", "pipe", "pipe"],
+            windowsVerbatimArguments: true,
+          })
+        : spawn(pm, args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
     let stderr = "";
     child.stderr.on("data", (d) => (stderr += d));
     child.on("error", (err) => reject(new CliError(`Could not run ${pm}: ${err.message}`)));

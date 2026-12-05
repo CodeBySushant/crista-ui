@@ -30,6 +30,7 @@ describe("registryItemSchema", () => {
   it("rejects bad slugs and dependency specs", () => {
     expect(registryItemSchema.safeParse({ ...base, name: "Button" }).success).toBe(false);
     expect(registryItemSchema.safeParse({ ...base, dependencies: ["rm -rf /"] }).success).toBe(false);
+    expect(registryItemSchema.safeParse({ ...base, dependencies: ["a@1&calc"] }).success).toBe(false);
     expect(registryItemSchema.safeParse({ ...base, dependencies: ["@radix-ui/react-slot@^1.2.0"] }).success).toBe(true);
   });
 });

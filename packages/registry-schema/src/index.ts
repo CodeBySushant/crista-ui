@@ -71,7 +71,8 @@ const cssVarsSchema = z
 
 const npmPackageName = z
   .string()
-  .regex(/^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(@[^\s]+)?$/, "Invalid npm package spec");
+  // version part limited to semver-range characters; no shell metacharacters
+  .regex(/^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(@[0-9A-Za-z.^~*=+-]+)?$/, "Invalid npm package spec");
 
 export const registryItemSchema = z.object({
   $schema: z.string().optional(),

@@ -6,7 +6,7 @@ import { createTwoFilesPatch } from "diff";
 import pc from "picocolors";
 import type { RegistryItem } from "@crista/registry-schema";
 import type { Config } from "./config";
-import { applyTokens } from "./css";
+import { buildTokenCss, upsertTokens } from "./css";
 import { installPackages, missingDependencies } from "./deps";
 import { resolveTarget, transformImports, writeFileSafely, type ConflictResolver, type WriteResult } from "./files";
 import type { ProjectInfo } from "./project";
@@ -57,7 +57,7 @@ export interface InstallSummary {
   files: WriteResult[];
   dependencies: string[];
   devDependencies: string[];
-  cssUpdated: boolean;
+  cssUpdated: false | "added" | "updated";
 }
 
 export async function installItems(
@@ -77,7 +77,7 @@ export async function installItems(
     }
   }
 
-  let cssUpdated = false;
+  let cssUpdated: InstallSummary["cssUpdated"] = false;
   for (const item of items) {
     if (!item.cssVars) continue;
     const cssPath = path.join(project.cwd, config.tailwind.css);
@@ -85,10 +85,16 @@ export async function installItems(
       p.log.warn(`CSS file ${config.tailwind.css} not found; design tokens were not added.`);
       continue;
     }
-    const next = applyTokens(await readFile(cssPath, "utf8"), item.cssVars);
-    if (next) {
-      await writeFile(cssPath, next);
-      cssUpdated = true;
+    const update = upsertTokens(await readFile(cssPath, "utf8"), buildTokenCss(item.cssVars, item.css));
+    if (update.status === "created") {
+      await writeFile(cssPath, update.next);
+      cssUpdated = "added";
+    } else if (update.status === "changed") {
+      const label = `${config.tailwind.css} (design tokens)`;
+      if ((await resolveConflict(label, update.previousBlock, update.block)) === "overwrite") {
+        await writeFile(cssPath, update.next);
+        cssUpdated = "updated";
+      }
     }
   }
 
@@ -113,7 +119,7 @@ export async function installItems(
 export function printSummary(summary: InstallSummary, opts: InstallOptions) {
   const icon = { created: pc.green("+"), overwritten: pc.yellow("~"), skipped: pc.dim("-"), unchanged: pc.dim("=") };
   const lines = summary.files.map((f) => `${icon[f.status]} ${f.path} ${pc.dim(f.status)}`);
-  if (summary.cssUpdated) lines.push(`${pc.green("+")} design tokens ${pc.dim("added to CSS")}`);
+  if (summary.cssUpdated) lines.push(`${pc.green("+")} design tokens ${pc.dim(`${summary.cssUpdated} in CSS`)}`);
   const deps = [...summary.dependencies, ...summary.devDependencies];
   if (deps.length) {
     lines.push(
