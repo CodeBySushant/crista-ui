@@ -1,27 +1,41 @@
 import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium transition-colors [&>svg]:size-3",
   {
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        secondary: "border-border bg-secondary text-secondary-foreground",
         outline: "border-border text-foreground",
-        destructive: "border-transparent bg-destructive text-white",
+        info: "border-info/25 bg-info/10 text-info",
+        success: "border-success/25 bg-success/10 text-success",
+        warning: "border-warning/30 bg-warning/12 text-warning",
+        destructive: "border-destructive/25 bg-destructive/10 text-destructive",
       },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "secondary" },
   },
 );
 
-export interface BadgeProps extends React.ComponentProps<"span">, VariantProps<typeof badgeVariants> {}
+export interface BadgeProps extends React.ComponentProps<"span">, VariantProps<typeof badgeVariants> {
+  /** Prefix with a small status dot in the current color. */
+  dot?: boolean;
+  asChild?: boolean;
+}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
-  return <span data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />;
+function Badge({ className, variant, dot = false, asChild = false, children, ...props }: BadgeProps) {
+  const Comp = asChild ? Slot : "span";
+  return (
+    <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props}>
+      {dot && !asChild && <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />}
+      {children}
+    </Comp>
+  );
 }
 
 export { Badge, badgeVariants };

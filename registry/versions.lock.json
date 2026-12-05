@@ -4,5 +4,17 @@
   "input@0.1.0": "sha256-QDy6ebKlEsvLDruDzSw+iFXhtCUBSbuLr2r0cJj9Wwg=",
   "card@0.1.0": "sha256-r5Op60PmRI5uxkKBP9w59h8of4ljqqiTt5euFB/DkRQ=",
   "badge@0.1.0": "sha256-5g+J+cM+AeyTcrIHEAUKI2DvXWkHSghfAlLoauKSIVs=",
-  "alert@0.1.0": "sha256-3tOTF4ao9R6E9CCGPhVa0dukSkIaB05p58peLvb9bEk="
+  "alert@0.1.0": "sha256-3tOTF4ao9R6E9CCGPhVa0dukSkIaB05p58peLvb9bEk=",
+  "base@0.2.0": "sha256-tXoN53gZaJb4NQBolaJ69Fdz8igU92qcIoMqH1gLdxE=",
+  "button@0.2.0": "sha256-87RoR+duzW749EIufZuNMrSatYyO9e9TzFx8Vxp8YWQ=",
+  "input@0.2.0": "sha256-qFQbazzKY+CRnQmVY4kvj3sLP4eDzrvysQlzHoRL2Cw=",
+  "card@0.2.0": "sha256-NjnN7Wd70+3mpzNOIZhaTOdcEeJFPGlHF0dFLDtzD6w=",
+  "badge@0.2.0": "sha256-zuKwxK5Yzj5sbc2757QyalXqOjp6m/a8A4PTv0KiOH4=",
+  "alert@0.2.0": "sha256-4tiOHkUDGfWxM9aXGWhZHbO4VB0GyN5p7LzYvTA+wjo=",
+  "dialog@0.2.0": "sha256-i/zaPENeIRE8lGwJaNuW91/sYZnFqDgKJUWAP0U3Xgw=",
+  "tabs@0.2.0": "sha256-pIkpSP8KnsXBp5tNtak5dIJ1kWD4ROLRKA7haPXHf1c=",
+  "tooltip@0.2.0": "sha256-wJPp1eaFuenON0w4vWlUI0/OwABbzPNUObb0hyMcPQs=",
+  "switch@0.2.0": "sha256-CEiWWuJG7ZnnPG9u4gaEWu/NqRPwH+yQyZCbppGiDPk=",
+  "skeleton@0.2.0": "sha256-IYU7RZZu26c9ajUijcd0FnRqfA5qcrmvGnoqokiVI+4=",
+  "kbd@0.2.0": "sha256-ntDZ62nLk12en9J6Dg3EWvf7nqWFUcaTRTOFmLJqJyM="
 }

@@ -34,19 +34,28 @@ sleep 0.5
 
 crista() { npx --yes --package "$CLI" cristaui "$@"; }
 
-USAGE='import { Button } from "@/components/ui/button";
+USAGE='"use client";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Switch } from "@/components/ui/switch";
 
 export default function Demo() {
   return (
-    <Card className="m-8 max-w-sm">
+    <Card variant="elevated" className="m-8 max-w-sm">
       <CardHeader>
         <CardTitle>Crista UI</CardTitle>
         <CardDescription>Installed by the CLI</CardDescription>
       </CardHeader>
-      <CardContent className="flex gap-2">
+      <CardContent className="flex flex-wrap gap-2">
         <Button>Primary</Button>
-        <Button variant="outline" size="sm">Outline</Button>
+        <Button variant="outline" size="sm" loading>Outline</Button>
+        <Switch defaultChecked aria-label="toggle" />
+        <Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">Tab A</TabsContent></Tabs>
+        <Tooltip><TooltipTrigger asChild><Button variant="ghost">Hover</Button></TooltipTrigger><TooltipContent>Tip</TooltipContent></Tooltip>
+        <Dialog><DialogTrigger asChild><Button>Open</Button></DialogTrigger><DialogContent><DialogTitle>Hi</DialogTitle></DialogContent></Dialog>
       </CardContent>
     </Card>
   );
@@ -84,7 +93,7 @@ echo "/* existing user rule */ .keep-me { color: rebeccapurple; }" >> src/index.
 
 crista doctor || true
 crista init --yes
-crista add button card --yes
+crista add button card dialog tabs tooltip switch --yes
 echo "$USAGE" > src/Demo.tsx
 printf 'import Demo from "./Demo";\nexport default function App() { return <Demo />; }\n' > src/App.tsx
 
@@ -123,7 +132,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 EOF2
 crista init --yes
-crista add button card --yes
+crista add button card dialog tabs tooltip switch --yes
 echo "$USAGE" > components/demo.tsx
 printf 'import Demo from "@/components/demo";\nexport default function Page() { return <Demo />; }\n' > app/page.tsx
 npm run build

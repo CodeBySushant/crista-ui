@@ -1,82 +1,99 @@
 import type { ReactNode } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CounterDemo, InputDemo } from "./interactive";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Icon } from "./icons";
+import {
+  AlertDemo,
+  DialogDemo,
+  InputDemo,
+  KbdDemo,
+  LoadingButtonDemo,
+  SkeletonDemo,
+  SwitchDemo,
+  TabsDemo,
+  TooltipDemo,
+} from "./interactive";
 
-const Info = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 16v-4M12 8h.01" />
-  </svg>
-);
+export { HeroPreview } from "./interactive";
 
 /** Live previews rendered from the actual registry source. */
 export const demos: Record<string, () => ReactNode> = {
   button: () => (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button>Default</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="link">Link</Button>
-      <Button disabled>Disabled</Button>
-      <CounterDemo />
+    <div className="grid justify-items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <Button>
+          <Icon.plus /> New project
+        </Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="destructive">Delete</Button>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <Button size="xs">Extra small</Button>
+        <Button size="sm">Small</Button>
+        <Button size="lg">
+          Continue <Icon.arrow />
+        </Button>
+        <LoadingButtonDemo />
+        <Button variant="link">Learn more</Button>
+      </div>
     </div>
   ),
   input: () => <InputDemo />,
   card: () => (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Deploy project</CardTitle>
-        <CardDescription>Ship your changes to production.</CardDescription>
-      </CardHeader>
-      <CardContent className="text-sm text-muted-foreground">3 commits ahead of main.</CardContent>
-      <CardFooter className="justify-end">
-        <Button variant="outline" size="sm">Cancel</Button>
-        <Button size="sm">Deploy</Button>
-      </CardFooter>
-    </Card>
+    <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
+      <Card variant="elevated">
+        <CardHeader>
+          <CardTitle>Deploy project</CardTitle>
+          <CardDescription>3 commits ahead of main.</CardDescription>
+          <CardAction>
+            <Badge variant="info" dot>
+              Ready
+            </Badge>
+          </CardAction>
+        </CardHeader>
+        <CardFooter className="justify-end">
+          <Button variant="ghost" size="sm">
+            Cancel
+          </Button>
+          <Button size="sm">Deploy</Button>
+        </CardFooter>
+      </Card>
+      <Card variant="interactive" tabIndex={0}>
+        <CardHeader>
+          <CardTitle>Interactive</CardTitle>
+          <CardDescription>Lifts on hover. Use for links and selectable tiles.</CardDescription>
+        </CardHeader>
+        <CardContent className="text-sm text-muted-foreground">12 components · 4 blocks</CardContent>
+      </Card>
+    </div>
   ),
   badge: () => (
-    <div className="flex flex-wrap gap-2">
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
+    <div className="flex flex-wrap justify-center gap-2">
+      <Badge variant="default">New</Badge>
+      <Badge>Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
-      <Badge variant="destructive">Failed</Badge>
+      <Badge variant="info" dot>
+        In review
+      </Badge>
+      <Badge variant="success" dot>
+        Operational
+      </Badge>
+      <Badge variant="warning" dot>
+        Degraded
+      </Badge>
+      <Badge variant="destructive" dot>
+        Outage
+      </Badge>
     </div>
   ),
-  alert: () => (
-    <div className="grid w-full max-w-md gap-3">
-      <Alert>
-        <Info />
-        <AlertTitle>Update available</AlertTitle>
-        <AlertDescription>Run cristaui add to pull the latest version.</AlertDescription>
-      </Alert>
-      <Alert variant="destructive">
-        <Info />
-        <AlertTitle>Checksum mismatch</AlertTitle>
-        <AlertDescription>The download was rejected and nothing was written.</AlertDescription>
-      </Alert>
-    </div>
-  ),
+  alert: () => <AlertDemo />,
+  dialog: () => <DialogDemo />,
+  tabs: () => <TabsDemo />,
+  tooltip: () => <TooltipDemo />,
+  switch: () => <SwitchDemo />,
+  skeleton: () => <SkeletonDemo />,
+  kbd: () => <KbdDemo />,
 };
-
-export function HeroPreview() {
-  return (
-    <Card className="w-full">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle>Create an API key</CardTitle>
-          <Badge variant="secondary">Free</Badge>
-        </div>
-        <CardDescription>Keys are hashed at rest and shown once.</CardDescription>
-      </CardHeader>
-      <CardContent className="grid gap-3">
-        <InputDemo compact />
-      </CardContent>
-    </Card>
-  );
-}

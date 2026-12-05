@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 
 /** Inline script that applies the saved theme before paint (no flash). */
-export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+/** Dark-first: dark unless the visitor chose light. */
+export const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
 function subscribe(onChange: () => void) {
   const obs = new MutationObserver(onChange);
