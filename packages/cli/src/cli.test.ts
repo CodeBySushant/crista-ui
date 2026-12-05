@@ -133,7 +133,7 @@ describe("dependencies and css", () => {
   });
 
   it("quotes Windows command lines and rejects shell metacharacters", () => {
-    expect(windowsCommandLine("npm", ["install", "@radix-ui/react-slot@^1.2.0"])).toBe('"npm" "install" "@radix-ui/react-slot@^1.2.0"');
+    expect(windowsCommandLine("npm", ["install", "@radix-ui/react-slot@^1.2.0"])).toBe('npm "install" "@radix-ui/react-slot@^1.2.0"');
     expect(() => windowsCommandLine("npm", ["install", "a&calc"])).toThrow(/unsafe/);
     expect(() => windowsCommandLine("npm", ["install", "%PATH%"])).toThrow(/unsafe/);
   });

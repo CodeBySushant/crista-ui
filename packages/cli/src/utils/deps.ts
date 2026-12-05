@@ -28,7 +28,9 @@ export function windowsCommandLine(pm: PackageManager, args: string[]): string {
   for (const a of args) {
     if (/["%&|<>\r\n]/.test(a)) throw new CliError(`Refusing unsafe install argument: ${a}`);
   }
-  return [pm, ...args].map((a) => `"${a}"`).join(" ");
+  // The package manager name must stay unquoted: a quoted extension-less name
+  // breaks %~dp0 inside npm.cmd/pnpm.cmd (MODULE_NOT_FOUND). It is a fixed enum.
+  return [pm, ...args.map((a) => `"${a}"`)].join(" ");
 }
 
 export function installPackages(pm: PackageManager, specs: string[], cwd: string, dev = false): Promise<void> {
