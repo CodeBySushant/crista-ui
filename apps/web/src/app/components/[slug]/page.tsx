@@ -54,7 +54,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <section className="mt-10 grid gap-3">
         <h2 className="text-lg font-semibold">Installation</h2>
-        <Command>{`npx crista-ui@latest add ${item.name}`}</Command>
+        <Command>{`npx cristaui@latest add ${item.name}`}</Command>
       </section>
 
       <dl className="mt-10 grid gap-x-8 gap-y-3 rounded-xl border border-border p-5 text-sm sm:grid-cols-[8rem_1fr]">

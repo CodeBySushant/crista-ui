@@ -17,14 +17,14 @@ export default function Installation() {
       </ul>
 
       <h2>1. Initialize</h2>
-      <Command>npx crista-ui@latest init</Command>
+      <Command>npx cristaui@latest init</Command>
       <p>
         This writes <code>crista.json</code>, adds <code>lib/utils.ts</code>, installs <code>clsx</code>, <code>tailwind-merge</code>{" "}
         and <code>class-variance-authority</code>, and appends Crista design tokens to your CSS. Your existing CSS is preserved.
       </p>
 
       <h2>2. Add components</h2>
-      <Command>npx crista-ui@latest add button card input</Command>
+      <Command>npx cristaui@latest add button card input</Command>
 
       <h2>3. Use them</h2>
       <CodeBlock
@@ -37,7 +37,7 @@ export default function Page() {
       />
 
       <h2>Check your setup</h2>
-      <Command>npx crista-ui@latest doctor</Command>
+      <Command>npx cristaui@latest doctor</Command>
     </>
   );
 }

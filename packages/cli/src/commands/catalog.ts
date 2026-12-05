@@ -43,7 +43,7 @@ export async function runSearch(query: string, opts: CatalogOptions) {
 export async function runInfo(name: string, opts: CatalogOptions) {
   const index = await loadIndex(opts);
   const item = index.items.find((i) => i.name === name);
-  if (!item) throw new CliError(`"${name}" was not found in the registry.`, "Try `crista-ui search <query>`.");
+  if (!item) throw new CliError(`"${name}" was not found in the registry.`, "Try `cristaui search <query>`.");
   if (opts.json) return console.log(JSON.stringify(item, null, 2));
   const row = (k: string, v?: string) => v && console.log(`${pc.dim(k.padEnd(14))}${v}`);
   console.log(pc.bold(item.title ?? item.name));
@@ -56,5 +56,5 @@ export async function runInfo(name: string, opts: CatalogOptions) {
   row("Dependencies", item.dependencies?.join(", "));
   row("Requires", item.registryDependencies?.join(", "));
   row("Files", item.files?.map((f) => f.path).join(", "));
-  row("Install", `npx crista-ui@latest add ${item.name}`);
+  row("Install", `npx cristaui@latest add ${item.name}`);
 }

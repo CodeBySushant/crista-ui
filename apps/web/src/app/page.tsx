@@ -6,8 +6,8 @@ import { HeroPreview, demos } from "@/demos";
 import { getCatalog } from "@/server/catalog";
 
 const steps = [
-  { cmd: "npx crista-ui@latest init", text: "Detects Next.js or Vite, your alias and Tailwind v4, then adds design tokens and a cn() helper." },
-  { cmd: "npx crista-ui@latest add button card", text: "Downloads source, verifies SHA-256 checksums and resolves dependencies." },
+  { cmd: "npx cristaui@latest init", text: "Detects Next.js or Vite, your alias and Tailwind v4, then adds design tokens and a cn() helper." },
+  { cmd: "npx cristaui@latest add button card", text: "Downloads source, verifies SHA-256 checksums and resolves dependencies." },
   { cmd: "git diff", text: "The code is now yours. Edit it freely; the CLI never overwrites changes without asking." },
 ];
 
@@ -35,7 +35,7 @@ export default async function Home() {
               </Button>
             </div>
             <div className="max-w-md">
-              <Command>npx crista-ui@latest init</Command>
+              <Command>npx cristaui@latest init</Command>
             </div>
           </div>
           <HeroPreview />

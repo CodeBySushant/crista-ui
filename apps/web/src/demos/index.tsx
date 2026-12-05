@@ -53,7 +53,7 @@ export const demos: Record<string, () => ReactNode> = {
       <Alert>
         <Info />
         <AlertTitle>Update available</AlertTitle>
-        <AlertDescription>Run crista-ui add to pull the latest version.</AlertDescription>
+        <AlertDescription>Run cristaui add to pull the latest version.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <Info />

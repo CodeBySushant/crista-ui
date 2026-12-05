@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end: install the *packed* crista-ui CLI into clean Vite and Next.js
+# End-to-end: install the *packed* cristaui CLI into clean Vite and Next.js
 # projects, add components from a locally served registry, then build and
 # check that the components render.
 #
@@ -32,7 +32,7 @@ trap 'kill $SERVER 2>/dev/null || true' EXIT
 export CRISTA_REGISTRY_URL="http://localhost:$PORT/r"
 sleep 0.5
 
-crista() { npx --yes --package "$CLI" crista-ui "$@"; }
+crista() { npx --yes --package "$CLI" cristaui "$@"; }
 
 USAGE='import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

@@ -1,6 +1,6 @@
 import type { RegistryItem } from "@crista/registry-schema";
 
-export const CSS_MARKER = "/* crista-ui:tokens */";
+export const CSS_MARKER = "/* cristaui:tokens */";
 
 /**
  * Builds the Tailwind v4 token block (CSS variables + @theme inline mapping).

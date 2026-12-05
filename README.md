@@ -3,8 +3,8 @@
 Production-ready React components, blocks and templates, installed as source with one command.
 
 ```bash
-npx crista-ui@latest init
-npx crista-ui@latest add button card
+npx cristaui@latest init
+npx cristaui@latest add button card
 ```
 
 Crista UI follows the shadcn/ui distribution model: components are copied into your project, and you own the code. The registry format is shadcn-compatible.
@@ -14,7 +14,7 @@ Crista UI follows the shadcn/ui distribution model: components are copied into y
 | Path | What it is |
 | --- | --- |
 | `apps/web` | Next.js 16 site: home, component catalog and docs. Also serves the static registry at `/r/*` |
-| `packages/cli` | The `crista-ui` npm package |
+| `packages/cli` | The `cristaui` npm package |
 | `packages/registry-schema` | Zod schemas for `registry.json` / registry items, plus SHA-256 integrity helpers |
 | `packages/database` | Drizzle schema and migrations (PostgreSQL) |
 | `packages/config` | Shared TypeScript config |

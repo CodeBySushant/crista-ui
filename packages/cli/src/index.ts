@@ -9,7 +9,7 @@ import { CliError } from "./utils/errors";
 declare const __CLI_VERSION__: string;
 
 const program = new Command()
-  .name("crista-ui")
+  .name("cristaui")
   .description("Add Crista UI components, blocks and templates to your project.")
   .version(__CLI_VERSION__, "-v, --version")
   .showHelpAfterError();

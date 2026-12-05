@@ -1,5 +1,5 @@
 {
-  "name": "crista-ui",
+  "name": "cristaui",
   "version": "0.1.0",
   "description": "Add Crista UI components, blocks and templates to your React project.",
   "license": "MIT",
@@ -12,7 +12,7 @@
   },
   "keywords": ["react", "components", "tailwind", "cli", "shadcn", "registry", "crista"],
   "bin": {
-    "crista-ui": "./dist/index.js"
+    "cristaui": "./dist/index.js"
   },
   "files": ["dist"],
   "engines": {

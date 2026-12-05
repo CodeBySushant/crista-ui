@@ -45,7 +45,7 @@ export function makeConflictResolver(opts: InstallOptions): ConflictResolver {
       });
       if (p.isCancel(choice)) return "skip";
       if (choice === "diff") {
-        console.log(colorDiff(createTwoFilesPatch(rel, rel, current, incoming, "yours", "crista-ui")));
+        console.log(colorDiff(createTwoFilesPatch(rel, rel, current, incoming, "yours", "cristaui")));
         continue;
       }
       return choice as "skip" | "overwrite";

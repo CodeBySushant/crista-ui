@@ -44,7 +44,7 @@ export function preflight(project: ProjectInfo | null, cwd: string): asserts pro
 }
 
 export async function runInit(opts: InitOptions) {
-  p.intro(pc.bgBlack(pc.white(" crista-ui init ")));
+  p.intro(pc.bgBlack(pc.white(" cristaui init ")));
   const cwd = path.resolve(opts.cwd);
   const project = await detectProject(cwd);
   preflight(project, cwd);
@@ -83,5 +83,5 @@ export async function runInit(opts: InitOptions) {
 
   const summary = await installItems(items, project, config, opts);
   printSummary(summary, opts);
-  p.outro(`Ready. Add a component: ${pc.cyan("npx crista-ui@latest add button")}`);
+  p.outro(`Ready. Add a component: ${pc.cyan("npx cristaui@latest add button")}`);
 }

@@ -13,12 +13,12 @@ export interface AddOptions extends InstallOptions {
 }
 
 export async function runAdd(names: string[], opts: AddOptions) {
-  if (!names.length) throw new CliError("Specify at least one component, e.g. crista-ui add button");
-  p.intro(pc.bgBlack(pc.white(" crista-ui add ")));
+  if (!names.length) throw new CliError("Specify at least one component, e.g. cristaui add button");
+  p.intro(pc.bgBlack(pc.white(" cristaui add ")));
   const cwd = path.resolve(opts.cwd);
 
   const config = await readConfig(cwd);
-  if (!config) throw new CliError(`${CONFIG_FILE} not found.`, "Run `npx crista-ui@latest init` first.");
+  if (!config) throw new CliError(`${CONFIG_FILE} not found.`, "Run `npx cristaui@latest init` first.");
   const project = await detectProject(cwd);
   if (!project) throw new CliError(`No package.json found in ${cwd}.`);
 

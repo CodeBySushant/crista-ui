@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "crista-ui",
+  "name": "cristaui",
   "homepage": "https://ui.cristaenterprises.com",
   "items": [
     {
       "name": "base",
       "type": "registry:style",
       "title": "Crista base",
-      "description": "The cn() helper and Crista design tokens. Installed by `crista-ui init`.",
+      "description": "The cn() helper and Crista design tokens. Installed by `cristaui init`.",
       "dependencies": ["clsx", "tailwind-merge", "class-variance-authority"],
       "files": [{ "path": "lib/utils.ts", "type": "registry:lib" }],
       "cssVars": {

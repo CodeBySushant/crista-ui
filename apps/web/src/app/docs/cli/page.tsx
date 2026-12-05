@@ -17,7 +17,7 @@ export default function CliDocs() {
     <>
       <h1>CLI</h1>
       <p>
-        Run with <code>npx crista-ui@latest &lt;command&gt;</code>. Use <code>--help</code> on any command for every option.
+        Run with <code>npx cristaui@latest &lt;command&gt;</code>. Use <code>--help</code> on any command for every option.
       </p>
       <div className="overflow-hidden rounded-lg border border-border">
         <table className="w-full text-sm">

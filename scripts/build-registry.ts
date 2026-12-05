@@ -37,7 +37,7 @@ for (const item of items) {
 }
 await writeFile(LOCKFILE, JSON.stringify(lock, null, 2) + "\n");
 
-// The website uses the exact tokens that `crista-ui init` installs.
+// The website uses the exact tokens that `cristaui init` installs.
 const base = items.find((i) => i.name === "base");
 if (base?.cssVars) {
   const tokensOut = path.join(ROOT, "apps/web/src/styles/tokens.generated.css");
